@@ -22,15 +22,15 @@ function readStore() {
 }
 
 function sanitizeItem(item) {
-  if (!item || typeof item !== 'object' || ![item.brand,item.code,item.color,item.type].every(v => typeof v === 'string' && v.trim())) return null;
+  if (!item || typeof item !== 'object' || ![item.brand,item.code,item.color,item.type].every(v => v == null || typeof v === 'string')) return null;
   const price = Number(item.price);
   const quantity = Number(item.quantity);
   return {
     id: typeof item.id === 'string' && /^[A-Za-z0-9_-]{1,99}$/.test(item.id) ? item.id : makeId(),
-    brand: String(item.brand).trim().slice(0,65),
-    code: String(item.code).trim().slice(0,65),
-    color: String(item.color).trim().slice(0,75),
-    type: String(item.type).trim().slice(0,65),
+    brand: String(item.brand ?? '').trim().slice(0,65),
+    code: String(item.code ?? '').trim().slice(0,65),
+    color: String(item.color ?? '').trim().slice(0,75),
+    type: String(item.type ?? '').trim().slice(0,65),
     price: Number.isFinite(price) && price >= 0 && price <= 999999 ? Math.round(price*100)/100 : 0,
     quantity: Number.isSafeInteger(quantity) && quantity >= 0 && quantity <= 999999 ? quantity : 0,
     swatch: validHex(item.swatch),
@@ -198,10 +198,10 @@ async function handleSave(event) {
     notes: $('#notesInput').value,
     createdAt: original?.createdAt ?? Date.now()
   });
-  if (!item || !$('#priceInput').value.trim() || !$('#quantityInput').value.trim()) {
-    error.textContent = 'Completa todos los campos obligatorios.'; error.hidden = false; return;
+  if (!item) {
+    error.textContent = 'No se pudo preparar el producto para guardarlo.'; error.hidden = false; return;
   }
-  if (inventory.some(other => other.id !== item.id && norm(other.brand) === norm(item.brand) && norm(other.code) === norm(item.code))) {
+  if (item.brand && item.code && inventory.some(other => other.id !== item.id && norm(other.brand) === norm(item.brand) && norm(other.code) === norm(item.code))) {
     error.textContent = 'Ya tienes un gel con ese código y esa marca. Edita ese registro o usa otro código.'; error.hidden = false; return;
   }
   const button = $('#saveBtn');
@@ -281,9 +281,10 @@ async function importJson(event) {
     if (!Array.isArray(rawItems)) throw Error('El archivo no contiene un inventario válido.');
     if (rawItems.length > 20000) throw Error('El respaldo contiene demasiados registros.');
     const entries = rawItems.map(sanitizeItem);
-    if (entries.some(item => !item)) throw Error('Algunos registros no tienen marca, código, color o tipo.');
+    if (entries.some(item => !item)) throw Error('Algunos registros contienen datos inválidos.');
     const seen = new Set();
     entries.forEach(item => {
+      if (!item.brand || !item.code) return;
       const key = norm(item.brand)+'\u0000'+norm(item.code);
       if (seen.has(key)) throw Error('Hay códigos duplicados para una misma marca.');
       seen.add(key);
