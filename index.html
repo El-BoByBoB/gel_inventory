@@ -80,16 +80,25 @@
     <form id="gelForm" class="dialog-content">
       <div class="dialog-header"><div><span class="eyebrow soft">TU INVENTARIO</span><h2 id="dialogTitle">Añadir producto</h2></div><button class="close-button" type="button" data-close="gelDialog" aria-label="Cerrar">×</button></div>
       <input type="hidden" id="editId">
+
       <div class="form-grid">
         <label class="field"><span>Marca</span><input id="brandInput" name="brand" maxlength="65" placeholder="Ej. DND" list="brandSuggestions" autocomplete="off"><datalist id="brandSuggestions"></datalist></label>
+
         <label class="field"><span>Código</span><input id="codeInput" name="code" maxlength="65" placeholder="Ej. 045" autocomplete="off"></label>
+
         <label class="field"><span>Nombre del color</span><input id="colorInput" name="color" maxlength="75" placeholder="Ej. Rosa pastel" autocomplete="off"></label>
+
         <label class="field"><span>Tipo de producto</span><input id="typeInput" name="type" maxlength="65" list="typeSuggestions" placeholder="Ej. Gel polish" autocomplete="off"><datalist id="typeSuggestions"><option value="Gel polish"></option><option value="Builder gel"></option><option value="Base coat"></option><option value="Top coat"></option><option value="Rubber base"></option><option value="Cat eye"></option><option value="Jelly gel"></option><option value="Glitter gel"></option><option value="Polygel"></option><option value="Painting gel"></option><option value="Blooming gel"></option><option value="Otro"></option></datalist></label>
+
         <label class="field"><span>Precio por unidad ($)</span><input id="priceInput" name="price" type="number" inputmode="decimal" min="0" max="999999" step="0.01" placeholder="0.00"></label>
+
         <label class="field"><span>Cantidad</span><input id="quantityInput" name="quantity" type="number" inputmode="numeric" min="0" max="999999" step="1" value="1"></label>
+
         <label class="field swatch-field"><span>Muestra del color</span><div class="swatch-input"><input id="swatchInput" name="swatch" type="color" value="#dca9b8"><span>Elegir tono aproximado</span></div></label>
+
         <label class="field"><span>Notas (opcional)</span><input id="notesInput" name="notes" maxlength="250" placeholder="Ej. Acabado brillante"></label>
       </div>
+
       <div id="formError" class="form-error" role="alert" hidden></div>
       <div class="dialog-actions"><button type="button" class="secondary-button" data-close="gelDialog">Cancelar</button><button class="primary-button" type="submit" id="saveBtn">Guardar gel</button></div>
     </form>
@@ -106,7 +115,7 @@
   </dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="firebase-config.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="app.js?v=20261130-2" defer></script>
   <script src="cloud.js" type="module"></script>
 </body>
 </html>
